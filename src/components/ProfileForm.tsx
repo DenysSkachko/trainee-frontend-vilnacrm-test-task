@@ -1,8 +1,17 @@
 'use client'
 
 import { Grid, TextField, Button } from '@mui/material';
-import { FC } from 'react';
+import { FC, useState } from 'react';
 
+const ProfileForm:FC = () => {
+const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    address: '',
+  })
+const [errors, setErrors] = useState({});
+const [loading, setLoading] = useState(true);
 
 
 const handleChange = () => {
@@ -12,8 +21,6 @@ const handleChange = () => {
 const handleSubmit = () => {
 
 }
-
-const ProfileForm:FC = () => {
   return (
     <form onSubmit={handleSubmit} className='profile-form'>
         <h1 className="profile-form-label">Profile Form</h1>
