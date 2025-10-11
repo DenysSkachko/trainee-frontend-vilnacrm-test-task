@@ -34,3 +34,14 @@ a {
     background: black;
   }
 }
+
+.profile-form {
+  max-width: 600px;
+  margin-inline: auto;
+  padding: 3px;
+  margin-top: 30px;
+}
+
+.profile-form-label {
+  text-align: center;
+}
