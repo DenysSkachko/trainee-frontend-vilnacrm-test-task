@@ -41,22 +41,22 @@ const ProfileForm: FC = () => {
 
   if(error) return <p> error! </p>
   if(loading) return <p> loading...</p>
-  
+
   return (
     <form onSubmit={handleSubmit} className="profile-form">
       <h1 className="profile-form-label">Profile Form</h1>
       <Grid container spacing={1}>
         <Grid size={12}>
-          <TextField label="Name" value="name" onChange={handleChange} fullWidth />
+          <TextField label="Name" value={formData.name} onChange={handleChange} fullWidth />
         </Grid>
         <Grid size={12}>
-          <TextField label="Email" value="email" type="email" onChange={handleChange} fullWidth />
+          <TextField label="Email" value={formData.email} type="email" onChange={handleChange} fullWidth />
         </Grid>
         <Grid size={12}>
-          <TextField label="Phone" value="phone" onChange={handleChange} fullWidth />
+          <TextField label="Phone" value={formData.phone} onChange={handleChange} fullWidth />
         </Grid>
         <Grid size={12}>
-          <TextField label="Address" value="address" onChange={handleChange} fullWidth />
+          <TextField label="Address" value={formData.address} onChange={handleChange} fullWidth />
         </Grid>
         <Grid size={12}>
           <Button type="submit" variant="contained" fullWidth>
