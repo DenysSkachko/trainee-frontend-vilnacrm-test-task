@@ -1,6 +1,6 @@
 'use client';
 
-import { UserData } from '@/types/form.types';
+import { FormErrors, UserData } from '@/types/form.types';
 import { Grid, TextField, Button } from '@mui/material';
 import { FC, useState, useEffect } from 'react';
 
@@ -11,7 +11,7 @@ const ProfileForm: FC = () => {
     phone: '',
     address: '',
   });
-  const [error, setError] = useState<string | null>(null);
+  const [errors, setErrors] = useState<FormErrors>({});
   const [loading, setLoading] = useState<boolean>(true);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -38,15 +38,29 @@ const ProfileForm: FC = () => {
     fetchUsers();
   }, []);
 
+  const validation = () => {
+    const newErrors: FormErrors = {};
+    if (!formData.name.trim()) newErrors.name = 'Name is required';
+    if (!formData.email.trim()) newErrors.email = 'Email is required';
+    else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Invalid email format';
+    if (formData.phone && !/^\+?[\d\s-]{7,15}$/.test(formData.phone))
+      newErrors.phone = 'Invalid phone number format';
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: undefined }));
     setMessage(null);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true)
+    if (!validation()) return;
+    setIsSubmitting(true);
     setMessage(null);
     try {
       const res = await fetch('https://jsonplaceholder.typicode.com/users/1', {
@@ -60,11 +74,10 @@ const ProfileForm: FC = () => {
     } catch (err: any) {
       setMessage({ type: 'error', text: 'Error updating profile. Please try again.' });
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
   };
 
-  if (error) return <p> error! </p>;
   if (loading) return <p> loading...</p>;
 
   return (
@@ -77,6 +90,7 @@ const ProfileForm: FC = () => {
             name="name"
             value={formData.name}
             onChange={handleChange}
+            helperText={errors.name}
             fullWidth
             required
           />
@@ -88,6 +102,7 @@ const ProfileForm: FC = () => {
             value={formData.email}
             type="email"
             onChange={handleChange}
+            helperText={errors.email}
             fullWidth
             required
           />
@@ -98,6 +113,7 @@ const ProfileForm: FC = () => {
             name="phone"
             value={formData.phone}
             onChange={handleChange}
+            helperText={errors.phone || 'Optional'}
             fullWidth
           />
         </Grid>
@@ -107,6 +123,7 @@ const ProfileForm: FC = () => {
             name="address"
             value={formData.address}
             onChange={handleChange}
+            helperText="Optional"
             fullWidth
           />
         </Grid>

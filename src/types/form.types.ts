@@ -4,3 +4,9 @@ export interface UserData {
   phone: string;
   address: string;
 }
+
+export interface FormErrors {
+  name?: string;
+  email?: string;
+  phone?: string;
+}
