@@ -1,17 +1,18 @@
 'use client';
 
+import { UserData } from '@/types/form.types';
 import { Grid, TextField, Button } from '@mui/material';
 import { FC, useState, useEffect } from 'react';
 
 const ProfileForm: FC = () => {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<UserData>({
     name: '',
     email: '',
     phone: '',
     address: '',
   });
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -32,31 +33,63 @@ const ProfileForm: FC = () => {
         setLoading(false);
       }
     };
-    fetchUsers()
+    fetchUsers();
   }, []);
 
-  const handleChange = () => {};
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
-  const handleSubmit = () => {};
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+  };
 
-  if(error) return <p> error! </p>
-  if(loading) return <p> loading...</p>
+  if (error) return <p> error! </p>;
+  if (loading) return <p> loading...</p>;
 
   return (
     <form onSubmit={handleSubmit} className="profile-form">
       <h1 className="profile-form-label">Profile Form</h1>
       <Grid container spacing={1}>
         <Grid size={12}>
-          <TextField label="Name" value={formData.name} onChange={handleChange} fullWidth />
+          <TextField
+            label="Name"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            fullWidth
+            required
+          />
         </Grid>
         <Grid size={12}>
-          <TextField label="Email" value={formData.email} type="email" onChange={handleChange} fullWidth />
+          <TextField
+            label="Email"
+            name="email"
+            value={formData.email}
+            type="email"
+            onChange={handleChange}
+            fullWidth
+            required
+          />
         </Grid>
         <Grid size={12}>
-          <TextField label="Phone" value={formData.phone} onChange={handleChange} fullWidth />
+          <TextField
+            label="Phone"
+            name="phone"
+            value={formData.phone}
+            onChange={handleChange}
+            fullWidth
+          />
         </Grid>
         <Grid size={12}>
-          <TextField label="Address" value={formData.address} onChange={handleChange} fullWidth />
+          <TextField
+            label="Address"
+            name="address"
+            value={formData.address}
+            onChange={handleChange}
+            fullWidth
+          />
         </Grid>
         <Grid size={12}>
           <Button type="submit" variant="contained" fullWidth>
