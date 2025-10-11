@@ -41,8 +41,19 @@ const ProfileForm: FC = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      const res = await fetch('https://jsonplaceholder.typicode.com/users/1', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      if (!res.ok) throw new Error('Failed to update user');
+    } catch (err:any) {
+      console.error(err.message)
+    } 
   };
 
   if (error) return <p> error! </p>;
