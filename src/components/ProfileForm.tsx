@@ -13,6 +13,8 @@ const ProfileForm: FC = () => {
   });
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -28,7 +30,7 @@ const ProfileForm: FC = () => {
           address: data.adress || '',
         });
       } catch (err: any) {
-        setError(err.message);
+        setMessage({ type: 'error', text: 'Error fetching user data. Please try again later.' });
       } finally {
         setLoading(false);
       }
@@ -39,10 +41,13 @@ const ProfileForm: FC = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setMessage(null);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true)
+    setMessage(null);
     try {
       const res = await fetch('https://jsonplaceholder.typicode.com/users/1', {
         method: 'PUT',
@@ -51,9 +56,12 @@ const ProfileForm: FC = () => {
       });
 
       if (!res.ok) throw new Error('Failed to update user');
-    } catch (err:any) {
-      console.error(err.message)
-    } 
+      setMessage({ type: 'success', text: 'Profile updated successfully!' });
+    } catch (err: any) {
+      setMessage({ type: 'error', text: 'Error updating profile. Please try again.' });
+    } finally {
+      setIsSubmitting(false)
+    }
   };
 
   if (error) return <p> error! </p>;
@@ -103,11 +111,12 @@ const ProfileForm: FC = () => {
           />
         </Grid>
         <Grid size={12}>
-          <Button type="submit" variant="contained" fullWidth>
+          <Button type="submit" variant="contained" fullWidth disabled={isSubmitting}>
             Save
           </Button>
         </Grid>
       </Grid>
+      {message && <p>{message.text}</p>}
     </form>
   );
 };
