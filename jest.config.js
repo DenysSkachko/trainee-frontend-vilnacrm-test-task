@@ -1,9 +1,19 @@
-/** @type {import('ts-jest').JestConfigWithTsJest} */
+const { pathsToModuleNameMapper } = require('ts-jest');
+const { compilerOptions } = require('./tsconfig.json');
+
 module.exports = {
-  preset: 'ts-jest',
-  testEnvironment: 'node',
-  clearMocks: true,
-  collectCoverage: true,
-  coverageDirectory: 'coverage',
-  roots: ['./src/test/unit', './scripts/test/unit'],
+  preset: 'ts-jest/presets/js-with-ts',
+  testEnvironment: 'jsdom',
+  roots: ['<rootDir>/src/test/unit', '<rootDir>/scripts/test/unit'],
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
+  moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths || {}, {
+    prefix: '<rootDir>/',
+  }),
+  transform: {
+    '^.+\\.(ts|tsx)$': 'ts-jest',
+  },
+  transformIgnorePatterns: [
+    '/node_modules/(?!(@mui|@emotion)/)',
+  ],
 };

@@ -23,7 +23,6 @@ const ProfileForm: FC = () => {
         const res = await fetch('https://jsonplaceholder.typicode.com/users/1');
         if (!res.ok) throw new Error('Failed to fetch users');
         const data = await res.json();
-        console.log('data', data);
         setFormData({
           name: data.name || '',
           email: data.email || '',
