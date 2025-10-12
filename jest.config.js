@@ -1,6 +1,8 @@
 const { pathsToModuleNameMapper } = require('ts-jest');
 const { compilerOptions } = require('./tsconfig.json');
 
+compilerOptions.jsx = 'react-jsx';
+
 module.exports = {
   preset: 'ts-jest/presets/js-with-ts',
   testEnvironment: 'jsdom',
@@ -11,9 +13,7 @@ module.exports = {
     prefix: '<rootDir>/',
   }),
   transform: {
-    '^.+\\.(ts|tsx)$': 'ts-jest',
+    '^.+\\.(ts|tsx)$': ['ts-jest', { tsconfig: compilerOptions }],
   },
-  transformIgnorePatterns: [
-    '/node_modules/(?!(@mui|@emotion)/)',
-  ],
+  transformIgnorePatterns: ['/node_modules/(?!(@mui|@emotion)/)'],
 };
