@@ -45,3 +45,17 @@ a {
 .profile-form-label {
   text-align: center;
 }
+
+.message-error {
+  color: red;
+}
+
+.message-success {
+  color: green;
+}
+
+.message-error ,
+.message-success {
+  text-align: center;
+  width: 100%;
+}

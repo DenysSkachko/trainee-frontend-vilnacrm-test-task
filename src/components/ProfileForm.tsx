@@ -23,11 +23,12 @@ const ProfileForm: FC = () => {
         const res = await fetch('https://jsonplaceholder.typicode.com/users/1');
         if (!res.ok) throw new Error('Failed to fetch users');
         const data = await res.json();
+        console.log('data', data);
         setFormData({
           name: data.name || '',
           email: data.email || '',
           phone: data.phone || '',
-          address: data.adress || '',
+          address: data.address.street || '',
         });
       } catch (err: any) {
         setMessage({ type: 'error', text: 'Error fetching user data. Please try again later.' });
@@ -90,6 +91,7 @@ const ProfileForm: FC = () => {
             name="name"
             value={formData.name}
             onChange={handleChange}
+            error={!!errors.name}
             helperText={errors.name}
             fullWidth
             required
@@ -102,6 +104,7 @@ const ProfileForm: FC = () => {
             value={formData.email}
             type="email"
             onChange={handleChange}
+              error={!!errors.email}
             helperText={errors.email}
             fullWidth
             required
@@ -113,6 +116,7 @@ const ProfileForm: FC = () => {
             name="phone"
             value={formData.phone}
             onChange={handleChange}
+              error={!!errors.phone}
             helperText={errors.phone || 'Optional'}
             fullWidth
           />
@@ -133,7 +137,11 @@ const ProfileForm: FC = () => {
           </Button>
         </Grid>
       </Grid>
-      {message && <p>{message.text}</p>}
+      {message && (
+        <p className={`${message.type === 'error' ? 'message-error' : 'message-success'}`}>
+          {message.text}
+        </p>
+      )}
     </form>
   );
 };
